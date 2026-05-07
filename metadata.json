@@ -1,0 +1,6 @@
+{
+  "name": "Route Sentry",
+  "description": "Crowdsourced road intelligence platform mapping potholes and road infrastructure quality using GPS and accelerometer telemetry.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}

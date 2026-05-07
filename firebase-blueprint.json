@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "telemetry_data": {
+      "title": "Telemetry Data",
+      "description": "Parsed GPS and accelerometer telemetry data points",
+      "type": "object",
+      "properties": {
+        "lat": { "type": "number" },
+        "lon": { "type": "number" },
+        "ax": { "type": "number" },
+        "ay": { "type": "number" },
+        "az": { "type": "number" },
+        "magnitude": { "type": "number" },
+        "severity": { "type": "string", "enum": ["excellent", "moderate", "poor", "severe"] },
+        "userId": { "type": "string" },
+        "uploadId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["lat", "lon", "ax", "ay", "az", "magnitude", "severity", "timestamp"]
+    },
+    "uploads": {
+      "title": "Upload Metadata",
+      "description": "Metadata for a telemetry file upload",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "fileName": { "type": "string" },
+        "pointCount": { "type": "number" },
+        "avgMagnitude": { "type": "number" },
+        "maxMagnitude": { "type": "number" },
+        "status": { "type": "string", "enum": ["processing", "completed", "failed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      }
+    }
+  },
+  "firestore": {
+    "/telemetry": {
+      "schema": "telemetry_data",
+      "description": "Global collection of telemetry points for mapping"
+    },
+    "/uploads": {
+      "schema": "uploads",
+      "description": "Metadata for telemetry uploads"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/uploads" },
+      "description": "User specific data (placeholder)"
+    }
+  }
+}
